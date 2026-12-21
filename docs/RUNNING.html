@@ -1,0 +1,430 @@
+<!-- custom layout -->
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running zk0: Execute Federated Learning Simulations for SmolVLA</title>
+  <meta name="description" content="Instructions to run zk0 federated learning simulations with conda or Docker, training SmolVLA models on SO-100 datasets for decentralized robotics AI development.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://zk0.bot/docs/RUNNING.html">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+  <meta property="og:site_name" content="zk0">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Running zk0: Execute Federated Learning Simulations for SmolVLA">
+  <meta property="og:description" content="Instructions to run zk0 federated learning simulations with conda or Docker, training SmolVLA models on SO-100 datasets for decentralized robotics AI development.">
+  <meta property="og:url" content="https://zk0.bot/docs/RUNNING.html">
+  <meta property="og:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ivelini">
+  <meta name="twitter:title" content="Running zk0: Execute Federated Learning Simulations for SmolVLA">
+  <meta name="twitter:description" content="Instructions to run zk0 federated learning simulations with conda or Docker, training SmolVLA models on SO-100 datasets for decentralized robotics AI development.">
+  <meta name="twitter:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#d47f28">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/custom.css"><link type="application/atom+xml" rel="alternate" href="https://zk0.bot/feed.xml" title="zk0 - Decentralized Robotics AI" /><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "zk0",
+    "url": "https://zk0.bot",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "sameAs": [
+      "https://github.com/zk0bot/zk0",
+      "https://huggingface.co/zk0bot",
+      "https://x.com/ivelini"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "zk0",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "offers": {"@type": "Offer", "price": "0", "url": "https://github.com/zk0bot/zk0"},
+    "author": {"@type": "Person", "name": "ivelin.eth"},
+    "url": "https://zk0.bot",
+    "sameAs": ["https://github.com/zk0bot/zk0", "https://huggingface.co/ivelin/zk0-smolvla-fl"]
+  }
+  </script>
+  <!-- Mermaid.js for diagram rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose'
+      });
+    });
+  </script>
+  <!-- Fallback CSS for raw Mermaid blocks if JS fails -->
+  <style>
+    .mermaid {
+      display: block;
+      margin: 1em 0;
+      padding: 1em;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 0.25rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head><body>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <h1 id="running-the-project">Running the Project</h1>
+
+<p>This guide covers executing the zk0 federated learning simulation, including default and alternative methods, output details, and troubleshooting.</p>
+
+<h2 id="default-conda-environment-execution">Default: Conda Environment Execution</h2>
+
+<table>
+  <tbody>
+    <tr>
+      <td><a href="INSTALLATION">Installation Guide</a></td>
+      <td><a href="ARCHITECTURE">Architecture Overview</a></td>
+      <td><a href="NODE-OPERATORS">Node Operators</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>By default, the training script uses the conda <code class="language-plaintext highlighter-rouge">zk0</code> environment for <strong>fast and flexible execution</strong>. This provides direct access to host resources while maintaining reproducibility.</p>
+
+<h3 id="quick-start-with-conda">Quick Start with Conda</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Activate environment (if not already)</span>
+conda activate zk0
+
+<span class="c"># Run federated learning (uses pyproject.toml defaults, or pass --tiny for 2 rounds)</span>
+./train-fl-simulation.sh
+
+<span class="c"># Or direct Flower run with overrides</span>
+conda run <span class="nt">-n</span> zk0 flwr run <span class="nb">.</span> local-simulation-serialized-gpu <span class="nt">--run-config</span> <span class="s2">"num-server-rounds=5 local-epochs=10"</span>
+
+<span class="c"># Activate first, then run</span>
+conda activate zk0
+flwr run <span class="nb">.</span> local-simulation-serialized-gpu <span class="nt">--run-config</span> <span class="s2">"num-server-rounds=5 local-epochs=10"</span>
+</code></pre></div></div>
+
+<p><strong>✅ Validated Alternative</strong>: Conda execution has been tested and works reliably for federated learning runs, providing a simpler setup for development environments compared to Docker.</p>
+
+<h2 id="alternative-docker-based-execution">Alternative: Docker-Based Execution</h2>
+
+<p>For <strong>reproducible and isolated execution</strong>, use the <code class="language-plaintext highlighter-rouge">--docker</code> flag or run directly with Docker. This ensures consistent environments and eliminates SafeTensors multiprocessing issues.</p>
+
+<h3 id="training-script-usage">Training Script Usage</h3>
+
+<p>The <code class="language-plaintext highlighter-rouge">train-fl-simulation.sh</code> script runs with configuration from <code class="language-plaintext highlighter-rouge">pyproject.toml</code> (defaults: 1 round, 2 steps/epochs for quick tests). Uses conda by default, with <code class="language-plaintext highlighter-rouge">--docker</code> flag for Docker execution.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Basic usage with conda (default)</span>
+./train-fl-simulation.sh
+
+<span class="c"># Tiny test run (2 rounds)</span>
+./train-fl-simulation.sh <span class="nt">--tiny</span>
+
+<span class="c"># Use Docker instead of conda</span>
+./train-fl-simulation.sh <span class="nt">--docker</span>
+
+<span class="c"># For custom config, use direct Flower run with overrides</span>
+flwr run <span class="nb">.</span> local-simulation-serialized-gpu <span class="nt">--run-config</span> <span class="s2">"num-server-rounds=5 local-epochs=10"</span>
+
+<span class="c"># Or with Docker directly (example with overrides)</span>
+docker run <span class="nt">--gpus</span> all <span class="nt">--shm-size</span><span class="o">=</span>10.24gb <span class="se">\</span>
+  <span class="nt">-v</span> <span class="si">$(</span><span class="nb">pwd</span><span class="si">)</span>:/workspace <span class="se">\</span>
+  <span class="nt">-v</span> <span class="si">$(</span><span class="nb">pwd</span><span class="si">)</span>/outputs:/workspace/outputs <span class="se">\</span>
+  <span class="nt">-v</span> /tmp:/tmp <span class="se">\</span>
+  <span class="nt">-v</span> <span class="nv">$HOME</span>/.cache/huggingface:/home/user_lerobot/.cache/huggingface <span class="se">\</span>
+  <span class="nt">-w</span> /workspace <span class="se">\</span>
+  zk0 flwr run <span class="nb">.</span> local-simulation-serialized-gpu <span class="nt">--run-config</span> <span class="s2">"num-server-rounds=5"</span>
+</code></pre></div></div>
+
+<h3 id="configuration-notes">Configuration Notes</h3>
+
+<ul>
+  <li>Edit <code class="language-plaintext highlighter-rouge">[tool.flwr.app.config]</code> in <code class="language-plaintext highlighter-rouge">pyproject.toml</code> for defaults (e.g., num-server-rounds=1, local-epochs=2).</li>
+  <li>Use <code class="language-plaintext highlighter-rouge">local-simulation-serialized-gpu</code> for reliable execution (prevents SafeTensors issues; max-parallelism=1).</li>
+  <li><code class="language-plaintext highlighter-rouge">local-simulation-gpu</code> for parallel execution (may encounter SafeTensors issues).</li>
+  <li>Evaluation frequency: Set via <code class="language-plaintext highlighter-rouge">eval-frequency</code> in pyproject.toml (0 = every round).</li>
+</ul>
+
+<h3 id="️-important-notes">⚠️ Important Notes</h3>
+
+<ul>
+  <li><strong>Default execution uses conda</strong> for fast development iteration.</li>
+  <li><strong>Run inside <code class="language-plaintext highlighter-rouge">tmux</code> for long sessions</strong> to prevent SSH/IDE client disconnects from stopping training.</li>
+  <li><strong>Use <code class="language-plaintext highlighter-rouge">--docker</code> flag</strong> for reproducible, isolated execution when needed.</li>
+  <li><strong>Use <code class="language-plaintext highlighter-rouge">local-simulation-serialized-gpu</code></strong> for reliable execution (prevents SafeTensors multiprocessing conflicts).</li>
+  <li><strong>GPU support</strong> requires NVIDIA drivers (conda) or <code class="language-plaintext highlighter-rouge">--gpus all</code> flag (Docker).</li>
+  <li><strong>Conda provides flexibility</strong> with direct host resource access.</li>
+  <li><strong>Docker provides isolation</strong> and eliminates environment-specific issues.</li>
+</ul>
+
+<h2 id="result-output">Result Output</h2>
+
+<ul>
+  <li><strong>Defaults</strong>: 500 rounds, 4 clients, SO-100/SO-101 datasets.</li>
+  <li><strong>Outputs</strong>: <code class="language-plaintext highlighter-rouge">outputs/&lt;timestamp&gt;/</code> with logs, metrics, charts (<code class="language-plaintext highlighter-rouge">eval_policy_loss_chart.png</code>), checkpoint directories, videos.</li>
+  <li><strong>HF Hub Push</strong>: For tiny/debug runs (e.g., <code class="language-plaintext highlighter-rouge">num-server-rounds &lt; checkpoint_interval=10</code>), the final model push to Hugging Face Hub is skipped to avoid repository clutter with incomplete checkpoints. Local checkpoints are always saved. Full runs (≥10 rounds) will push to the configured <code class="language-plaintext highlighter-rouge">hf_repo_id</code>.</li>
+</ul>
+
+<p>Results of training steps for each client and server logs will be under the <code class="language-plaintext highlighter-rouge">outputs/</code> directory. For each run there will be a subdirectory corresponding to the date and time of the run. For example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>outputs/date_time/
+├── simulation.log       # Unified logging output (all clients, server, Flower, Ray)
+├── server/              # Server-side outputs
+│   ├── server.log       # Server-specific logs
+│   ├── eval_policy_loss_chart.png      # 📊 AUTOMATIC: Line chart of per-client and server avg policy loss over rounds
+│   ├── eval_policy_loss_history.json   # 📊 AUTOMATIC: Historical policy loss data for reproducibility
+│   ├── round_N_server_eval.json        # Server evaluation results
+│   ├── federated_metrics.json          # Aggregated FL metrics
+│   └── federated_metrics.png           # Metrics visualization
+├── clients/             # Client-side outputs
+│   └── client_N/        # Per-client directories
+│       ├── client.log   # Client-specific logs
+│       └── round_N.json # Client evaluation metrics (policy_loss, etc.)
+└── models/              # Saved model checkpoints
+    └── checkpoint_round_N.safetensors
+</code></pre></div></div>
+
+<h3 id="-automatic-evaluation-chart-generation">📊 Automatic Evaluation Chart Generation</h3>
+
+<p>The system automatically generates comprehensive evaluation charts at the end of each training session:</p>
+
+<ul>
+  <li><strong>📈 <code class="language-plaintext highlighter-rouge">eval_policy_loss_chart.png</code></strong>: Interactive line chart showing:
+    <ul>
+      <li>Individual client policy loss progression over rounds (Client 0, 1, 2, 3)</li>
+      <li>Server average policy loss across all clients</li>
+      <li>Clear visualization of federated learning convergence</li>
+    </ul>
+  </li>
+  <li><strong>📋 <code class="language-plaintext highlighter-rouge">eval_policy_loss_history.json</code></strong>: Raw data for reproducibility and analysis:
+    <ul>
+      <li>Per-round policy loss values for each client</li>
+      <li>Server aggregated metrics</li>
+      <li>Timestamp and metadata for each evaluation</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>No manual steps required</strong> - charts appear automatically after training completion. The charts use intuitive client IDs (0-3) instead of long Ray/Flower identifiers for better readability.</p>
+
+<h3 id="-automatic-model-checkpoint-saving">💾 Automatic Model Checkpoint Saving</h3>
+
+<p>The system automatically saves model checkpoints during federated learning to preserve trained models for deployment and analysis. To optimize disk usage, local checkpoints are gated by intervals, and HF Hub pushes are restricted to substantial runs.</p>
+
+<h4 id="checkpoint-saving-configuration">Checkpoint Saving Configuration</h4>
+
+<ul>
+  <li><strong>Local Interval-based saving</strong>: Checkpoints saved every N rounds based on <code class="language-plaintext highlighter-rouge">checkpoint_interval</code> in <code class="language-plaintext highlighter-rouge">pyproject.toml</code> (default: 10), plus final round always saved</li>
+  <li><strong>HF Hub Push Gating</strong>: Pushes to Hugging Face Hub only occur if <code class="language-plaintext highlighter-rouge">num_server_rounds &gt;= checkpoint_interval</code> (avoids cluttering repos with tiny/debug runs)</li>
+  <li><strong>Final model saving</strong>: Always saves the final model locally at the end of training regardless of interval</li>
+  <li><strong>Format</strong>: Complete directories with <code class="language-plaintext highlighter-rouge">.safetensors</code> weights, config, README, and metrics for HF Hub compatibility</li>
+  <li><strong>Location</strong>: <code class="language-plaintext highlighter-rouge">outputs/YYYY-MM-DD_HH-MM-SS/models/</code> directory</li>
+</ul>
+
+<h4 id="example-checkpoint-files-full-run-250-rounds-interval10">Example Checkpoint Files (Full Run: 250 rounds, interval=10)</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>outputs/2025-01-01_12-00-00/models/
+├── checkpoint_round_10/     # After round 10 (interval hit)
+├── checkpoint_round_20/     # After round 20 (interval hit)
+├── checkpoint_round_30/     # After round 30 (interval hit)
+...
+├── checkpoint_round_250/    # Final model (always saved)
+</code></pre></div></div>
+
+<h4 id="example-tiny-run-2-rounds-interval10">Example: Tiny Run (2 rounds, interval=10)</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>outputs/2025-01-01_12-00-00/models/
+├── checkpoint_round_2/      # Final model only (always saved)
+# No intermediate checkpoints; no HF push (2 &lt; 10)
+</code></pre></div></div>
+
+<h4 id="configuration-options">Configuration Options</h4>
+
+<div class="language-toml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">[</span><span class="n">tool</span><span class="k">.</span><span class="n">flwr</span><span class="k">.</span><span class="n">app</span><span class="k">.</span><span class="n">config</span><span class="k">]</span>
+<span class="n">checkpoint_interval</span> <span class="o">=</span><span class="w"> </span><span class="mi">10</span>  <span class="c"># Save local checkpoint every N rounds + final (default: 10)</span>
+<span class="n">hf_repo_id</span> <span class="o">=</span><span class="w"> </span><span class="s">"username/zk0-smolvla-fl"</span>  <span class="c"># Optional: Push final model to Hugging Face Hub (only if num_server_rounds &gt;= checkpoint_interval)</span>
+</code></pre></div></div>
+
+<h3 id="push-model-to-hugging-face-hub">Push Model to Hugging Face Hub</h3>
+
+<p><strong>Prerequisites:</strong></p>
+<ul>
+  <li>Ensure your Hugging Face token is set in <code class="language-plaintext highlighter-rouge">.env</code>: <code class="language-plaintext highlighter-rouge">HF_TOKEN=your_token_here</code></li>
+  <li>The conda environment “zk0” must be active for script execution</li>
+</ul>
+
+<p>After training, your model checkpoint will be automatically pushed to Hugging Face Hub as a complete checkpoint directory.
+However if the training stops early for any reason, you can still push a saved intermediate checkpoint directory to HF Hub:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Push model checkpoint directory to HF Hub</span>
+conda run <span class="nt">-n</span> zk0 python <span class="nt">-m</span> src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+<span class="c"># Or using the installed console script:</span>
+conda run <span class="nt">-n</span> zk0 zk0-push-to-hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+
+<span class="c"># Push to custom repository</span>
+conda run <span class="nt">-n</span> zk0 python <span class="nt">-m</span> src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30 <span class="nt">--repo-id</span> your-username/your-model
+</code></pre></div></div>
+
+<h4 id="hugging-face-hub-integration">Hugging Face Hub Integration</h4>
+<ul>
+  <li><strong>Conditional pushing</strong>: Final model pushed to Hugging Face Hub only if <code class="language-plaintext highlighter-rouge">hf_repo_id</code> configured AND <code class="language-plaintext highlighter-rouge">num_server_rounds &gt;= checkpoint_interval</code></li>
+  <li><strong>Authentication</strong>: Requires <code class="language-plaintext highlighter-rouge">HF_TOKEN</code> environment variable for Hub access</li>
+  <li><strong>Model format</strong>: Complete directories with safetensors, config, README, and metrics</li>
+  <li><strong>Sharing</strong>: Enables easy model sharing and deployment for meaningful training runs</li>
+  <li><strong>Tiny run protection</strong>: Prevents repo clutter from short validation runs</li>
+</ul>
+
+<h4 id="using-saved-models">Using Saved Models</h4>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Load a saved checkpoint for inference
+</span><span class="kn">from</span> <span class="n">safetensors.torch</span> <span class="kn">import</span> <span class="n">load_file</span>
+<span class="kn">from</span> <span class="n">src.task</span> <span class="kn">import</span> <span class="n">get_model</span>  <span class="c1"># Assuming get_model is available
+</span>
+<span class="c1"># Load model architecture
+</span><span class="n">checkpoint_path</span> <span class="o">=</span> <span class="sh">"</span><span class="s">outputs/2025-01-01_12-00-00/models/checkpoint_round_20.safetensors</span><span class="sh">"</span>
+<span class="n">state_dict</span> <span class="o">=</span> <span class="nf">load_file</span><span class="p">(</span><span class="n">checkpoint_path</span><span class="p">)</span>
+
+<span class="c1"># Create model and load weights
+</span><span class="n">model</span> <span class="o">=</span> <span class="nf">get_model</span><span class="p">(</span><span class="n">dataset_meta</span><span class="p">)</span>  <span class="c1"># dataset_meta from your config
+</span><span class="n">model</span><span class="p">.</span><span class="nf">load_state_dict</span><span class="p">(</span><span class="n">state_dict</span><span class="p">)</span>
+<span class="n">model</span><span class="p">.</span><span class="nf">eval</span><span class="p">()</span>
+
+<span class="c1"># Use for inference
+</span><span class="k">with</span> <span class="n">torch</span><span class="p">.</span><span class="nf">no_grad</span><span class="p">():</span>
+    <span class="n">predictions</span> <span class="o">=</span> <span class="nf">model</span><span class="p">(</span><span class="n">input_data</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>No manual intervention required</strong> - model checkpoints are saved automatically during training and can be used for deployment, analysis, or continued training.</p>
+
+<h3 id="experiment-tracking">Experiment Tracking</h3>
+
+<p>zk0 integrates with Weights &amp; Biases (WandB) for comprehensive experiment tracking and visualization:</p>
+
+<ul>
+  <li><strong>Automatic Logging</strong>: When <code class="language-plaintext highlighter-rouge">use-wandb=true</code> in <code class="language-plaintext highlighter-rouge">pyproject.toml</code>, training metrics, hyperparameters, and evaluation results are automatically logged to WandB.</li>
+  <li><strong>Model Cards</strong>: Generated README.md files in checkpoint directories include direct links to WandB experiment runs when WandB is enabled.</li>
+  <li><strong>Visualization</strong>: View detailed training curves, client performance, and federated learning metrics in real-time.</li>
+  <li><strong>Setup</strong>: Set <code class="language-plaintext highlighter-rouge">WANDB_API_KEY</code> in your <code class="language-plaintext highlighter-rouge">.env</code> file to enable WandB logging.</li>
+</ul>
+
+<p><strong>Tested</strong>: Completes 500 rounds in ~10-15 minutes; policy loss tracks convergence with early stopping.</p>
+
+<h2 id="advanced-monitoring-runs">Advanced: Monitoring Runs</h2>
+
+<p>To troubleshoot restarts (e.g., PSU overload), use sys_monitor_logs.sh:</p>
+
+<ul>
+  <li>Run <code class="language-plaintext highlighter-rouge">./sys_monitor_logs.sh</code> before training.</li>
+  <li>Logs: gpu_monitor.log (nvidia-smi), system_temps.log (sensors/CPU).</li>
+  <li>
+    <table>
+      <tbody>
+        <tr>
+          <td>Post-restart: tail -n 100 gpu_monitor.log</td>
+          <td>grep power to check spikes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<ul>
+  <li><strong>Training Appears Hung/Stuck</strong>: Run <code class="language-plaintext highlighter-rouge">./train-fl-simulation.sh</code> inside a <code class="language-plaintext highlighter-rouge">tmux</code> session so IDE/SSH disconnects won’t stop training processes.</li>
+  <li><strong>Detached Session Management</strong>: <code class="language-plaintext highlighter-rouge">tmux ls</code> to list sessions, <code class="language-plaintext highlighter-rouge">tmux attach -t &lt;session-name&gt;</code> to monitor, <code class="language-plaintext highlighter-rouge">tmux kill-session -t &lt;session-name&gt;</code> to stop.</li>
+  <li><strong>Missing Logs</strong>: Ensure output directory permissions (conda) or Docker volume mounting (<code class="language-plaintext highlighter-rouge">-v $(pwd)/outputs:/workspace/outputs</code>).</li>
+  <li><strong>Permission Issues</strong>: Check user permissions for log file creation in both conda and Docker environments.</li>
+  <li><strong>Multi-Process Conflicts</strong>: Use <code class="language-plaintext highlighter-rouge">local-simulation-serialized-gpu</code> for reliable execution.</li>
+  <li><strong>Log Rotation</strong>: Large simulations automatically rotate logs to prevent disk space issues.</li>
+  <li><strong>Dataset Issues</strong>: System uses 0.0001s tolerance (1/fps) for accurate timestamp sync. See <a href="ARCHITECTURE">ARCHITECTURE</a> for details.</li>
+  <li><strong>Doubled Datasets</strong>: Automatic hotfix for GitHub issue #1875 applied during loading.</li>
+  <li><strong>Model Loading</strong>: Automatic fallback to simulated training if issues arise.</li>
+  <li><strong>Performance</strong>: Use <code class="language-plaintext highlighter-rouge">pytest -n auto</code> for parallel testing (see <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>).</li>
+  <li><strong>SafeTensors Errors</strong>: Switch to <code class="language-plaintext highlighter-rouge">local-simulation-serialized-gpu</code> or Docker for isolation.</li>
+  <li><strong>GPU Not Detected</strong>: Verify CUDA installation and <code class="language-plaintext highlighter-rouge">nvidia-smi</code> output.</li>
+</ul>
+
+<p>For advanced troubleshooting, check <code class="language-plaintext highlighter-rouge">simulation.log</code> in outputs.</p>
+
+<p>If issues persist, ensure you’re following the constraints in <a href="INSTALLATION">INSTALLATION</a> and the memory bank in <code class="language-plaintext highlighter-rouge">.kilocode/rules/memory-bank/</code>.</p>
+
+      </div>
+    </main><footer class="site-footer">
+  <div class="navigation subtle">
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/INSTALLATION.html">Installation</a></li>
+      <li><a href="/docs/RUNNING.html">Running</a></li>
+      <li><a href="/docs/ARCHITECTURE.html">Architecture</a></li>
+      <li><a href="/docs/NODE-OPERATORS.html">Node Operators</a></li>
+      <li><a href="/docs/DESIGN-PARTNERS.html">Design Partners</a></li>
+      <li><a href="/CONTRIBUTING.html">Contribute</a></li>
+      <li><a href="/agents/">For Agents</a></li>
+      <li><a href="https://github.com/zk0bot/zk0">GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 CocoonHive LLC dba zk0. Powered by Flower, LeRobot, and SmolVLA. <a href="https://discord.gg/dhMnEne7RP">Discord</a> | <a href="/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.navigation {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.navigation li {
+  margin: 0;
+}
+
+.footer-bottom {
+  color: #666;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .navigation ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+</style></body>
+</html>

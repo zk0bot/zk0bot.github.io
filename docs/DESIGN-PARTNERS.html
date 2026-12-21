@@ -1,0 +1,215 @@
+<!-- custom layout -->
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zk0 Founding Design Partners: Run a Node on Your Own Arm and Data</title>
+  <meta name="description" content="Founding design partners are the first external labs and operators to run zk0 nodes on their own robot arms and private datasets — and to shape the node design while it is still being formed. Your data stays on your machines; only model updates move.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://zk0.bot/docs/DESIGN-PARTNERS.html">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+  <meta property="og:site_name" content="zk0">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="zk0 Founding Design Partners: Run a Node on Your Own Arm and Data">
+  <meta property="og:description" content="Founding design partners are the first external labs and operators to run zk0 nodes on their own robot arms and private datasets — and to shape the node design while it is still being formed. Your data stays on your machines; only model updates move.">
+  <meta property="og:url" content="https://zk0.bot/docs/DESIGN-PARTNERS.html">
+  <meta property="og:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ivelini">
+  <meta name="twitter:title" content="zk0 Founding Design Partners: Run a Node on Your Own Arm and Data">
+  <meta name="twitter:description" content="Founding design partners are the first external labs and operators to run zk0 nodes on their own robot arms and private datasets — and to shape the node design while it is still being formed. Your data stays on your machines; only model updates move.">
+  <meta name="twitter:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#d47f28">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/custom.css"><link type="application/atom+xml" rel="alternate" href="https://zk0.bot/feed.xml" title="zk0 - Decentralized Robotics AI" /><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "zk0",
+    "url": "https://zk0.bot",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "sameAs": [
+      "https://github.com/zk0bot/zk0",
+      "https://huggingface.co/zk0bot",
+      "https://x.com/ivelini"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "zk0",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "offers": {"@type": "Offer", "price": "0", "url": "https://github.com/zk0bot/zk0"},
+    "author": {"@type": "Person", "name": "ivelin.eth"},
+    "url": "https://zk0.bot",
+    "sameAs": ["https://github.com/zk0bot/zk0", "https://huggingface.co/ivelin/zk0-smolvla-fl"]
+  }
+  </script>
+  <!-- Mermaid.js for diagram rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose'
+      });
+    });
+  </script>
+  <!-- Fallback CSS for raw Mermaid blocks if JS fails -->
+  <style>
+    .mermaid {
+      display: block;
+      margin: 1em 0;
+      padding: 1em;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 0.25rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head><body>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <h1 id="zk0-founding-design-partners">zk0 Founding Design Partners</h1>
+
+<p>zk0 pools compute, not data, from independent nodes into one shared model. The network of nodes is the asset — and the founding design partners are the labs and operators who stand up the first external nodes and shape how the node works while it is still being formed.</p>
+
+<h2 id="who-this-is-for">Who This Is For</h2>
+
+<ul>
+  <li>You have a physical robot arm — an SO-100, SO-101, or another LeRobot-compatible arm — and your own data, or data you are about to record.</li>
+  <li>You can commit compute to run a zk0 node on your data during federated training rounds.</li>
+  <li>You want a say in the node design: installation, data handling, round scheduling, and validation — the parts that decide whether running a node fits a real lab.</li>
+</ul>
+
+<h2 id="how-it-works">How It Works</h2>
+
+<ul>
+  <li><strong>Your data stays on your machines.</strong> Training happens locally on your node; only model updates move. Raw data never leaves your environment.</li>
+  <li><strong>One shared model.</strong> Every node trains the same shared SmolVLA model — there are no private per-node variants, so what your node learns improves the model for everyone, and what the network learns comes back to your node.</li>
+  <li><strong>Founding partners shape the design.</strong> Partners work directly with the zk0 team on the node experience. What the founding cohort needs in order to run nodes in real labs is what gets built first.</li>
+</ul>
+
+<h2 id="what-we-ask">What We Ask</h2>
+
+<ul>
+  <li>Run a zk0 node on your own data as part of the founding cohort.</li>
+  <li>Give structured feedback on the node experience — what works, what breaks, what is missing.</li>
+  <li>Meet the same data and licensing terms as every zk0 contributor (see the application checklist): you own your data, and the model weights from local training are licensed to the community under Apache License 2.0 when aggregated into the shared model.</li>
+</ul>
+
+<h2 id="how-to-apply">How to Apply</h2>
+
+<ol>
+  <li><strong>Review Requirements</strong>: Read the <a href="NODE-OPERATORS">Node Operators Guide</a> — requirements, setup, and how federation works. Ensure you have:
+    <ul>
+      <li>A physical robot arm (SO-100/SO-101 compatible) and a private robotics dataset</li>
+      <li>A GPU-enabled machine (recommended for training)</li>
+      <li>A stable internet connection</li>
+      <li>Basic familiarity with Conda and tmux</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Submit Application</strong>: Create a new issue using our <a href="https://github.com/zk0bot/zk0/issues/new?template=founding-design-partner-application.md">Founding Design Partner Application Template</a></p>
+  </li>
+  <li><strong>Wait for Approval</strong>: Our team will review your application and contact you via Discord</li>
+</ol>
+
+<h2 id="other-ways-to-contribute">Other Ways to Contribute</h2>
+
+<p>Not joining the founding cohort? You can still contribute as a <a href="DATA-BEATS-PARAMETERS">data or compute contributor</a> through the standard <a href="https://github.com/zk0bot/zk0/issues/new?template=node-operator-application.md">node operator application</a>.</p>
+
+<h2 id="community-and-support">Community and Support</h2>
+
+<h3 id="discord">Discord</h3>
+<p>Join our Discord community for support and updates: <a href="https://discord.gg/dhMnEne7RP">zk0 Discord</a></p>
+
+<h3 id="contact">Contact</h3>
+<ul>
+  <li>Email: <a href="mailto:operators@zk0.bot?subject=Founding+Design+Partner">operators@zk0.bot</a></li>
+  <li>Discord: <a href="https://discord.gg/dhMnEne7RP">zk0-team</a></li>
+</ul>
+
+<hr />
+
+<p><em>Founding design partners join under the same open-source terms as the rest of zk0: Apache License 2.0.</em></p>
+
+      </div>
+    </main><footer class="site-footer">
+  <div class="navigation subtle">
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/INSTALLATION.html">Installation</a></li>
+      <li><a href="/docs/RUNNING.html">Running</a></li>
+      <li><a href="/docs/ARCHITECTURE.html">Architecture</a></li>
+      <li><a href="/docs/NODE-OPERATORS.html">Node Operators</a></li>
+      <li><a href="/docs/DESIGN-PARTNERS.html">Design Partners</a></li>
+      <li><a href="/CONTRIBUTING.html">Contribute</a></li>
+      <li><a href="/agents/">For Agents</a></li>
+      <li><a href="https://github.com/zk0bot/zk0">GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 CocoonHive LLC dba zk0. Powered by Flower, LeRobot, and SmolVLA. <a href="https://discord.gg/dhMnEne7RP">Discord</a> | <a href="/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.navigation {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.navigation li {
+  margin: 0;
+}
+
+.footer-bottom {
+  color: #666;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .navigation ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+</style></body>
+</html>

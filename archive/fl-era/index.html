@@ -1,0 +1,193 @@
+<!-- custom layout -->
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The first network — the FL era | zk0</title>
+  <meta name="description" content="The preserved first zk0 network — SmolVLA federated learning with Flower on SO-100 arms, release v0.8.1, from the Austin Robotics meetup era.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://zk0.bot/archive/fl-era/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+  <meta property="og:site_name" content="zk0">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The first network — the FL era | zk0">
+  <meta property="og:description" content="The preserved first zk0 network — SmolVLA federated learning with Flower on SO-100 arms, release v0.8.1, from the Austin Robotics meetup era.">
+  <meta property="og:url" content="https://zk0.bot/archive/fl-era/">
+  <meta property="og:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ivelini">
+  <meta name="twitter:title" content="The first network — the FL era | zk0">
+  <meta name="twitter:description" content="The preserved first zk0 network — SmolVLA federated learning with Flower on SO-100 arms, release v0.8.1, from the Austin Robotics meetup era.">
+  <meta name="twitter:image" content="https://zk0.bot/assets/images/network-six-horizons-one-evening-star.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#d47f28">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/custom.css"><link type="application/atom+xml" rel="alternate" href="https://zk0.bot/feed.xml" title="zk0 - Decentralized Robotics AI" /><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "zk0",
+    "url": "https://zk0.bot",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "sameAs": [
+      "https://github.com/zk0bot/zk0",
+      "https://huggingface.co/zk0bot",
+      "https://x.com/ivelini"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "zk0",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.",
+    "offers": {"@type": "Offer", "price": "0", "url": "https://github.com/zk0bot/zk0"},
+    "author": {"@type": "Person", "name": "ivelin.eth"},
+    "url": "https://zk0.bot",
+    "sameAs": ["https://github.com/zk0bot/zk0", "https://huggingface.co/ivelin/zk0-smolvla-fl"]
+  }
+  </script>
+  <!-- Mermaid.js for diagram rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose'
+      });
+    });
+  </script>
+  <!-- Fallback CSS for raw Mermaid blocks if JS fails -->
+  <style>
+    .mermaid {
+      display: block;
+      margin: 1em 0;
+      padding: 1em;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 0.25rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+  </style>
+</head><body>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <h1 id="the-first-network--the-fl-era">The first network — the FL era</h1>
+
+<p>This page preserves zk0’s first network exactly as it was: a federated-learning system for robot arms, built on SmolVLA and the Flower framework, for SO-100 and SO-101 arms. It is the version presented in the talk <strong>“Decentralized Robotics AI”</strong> at the Austin Robotics meetup at HICAM on January 28, 2026.</p>
+
+<ul>
+  <li><a href="https://www.meetup.com/austin-robotics/events/310607798/">The talk’s event page — Meetup</a></li>
+  <li><a href="https://www.pirin.ai/insights/decentralized-robotics-ai-zk0">The founder’s write-up of the talk — Pirin.ai</a></li>
+</ul>
+
+<h2 id="the-code--release-v081">The code — release v0.8.1</h2>
+
+<p>The last stable release of the first network, tagged December 18, 2025:</p>
+
+<ul>
+  <li><a href="https://github.com/zk0bot/zk0/releases/tag/v0.8.1">Release v0.8.1</a></li>
+  <li><a href="https://github.com/zk0bot/zk0/tree/v0.8.1">The code tree at the v0.8.1 tag</a></li>
+  <li>The node (client) code: <a href="https://github.com/zk0bot/zk0/blob/v0.8.1/src/client_app.py"><code class="language-plaintext highlighter-rouge">src/client_app.py</code></a></li>
+  <li>The server code: <a href="https://github.com/zk0bot/zk0/blob/v0.8.1/src/server_app.py"><code class="language-plaintext highlighter-rouge">src/server_app.py</code></a></li>
+</ul>
+
+<h2 id="the-checkpoint">The checkpoint</h2>
+
+<p>The talk-era checkpoint is live on Hugging Face: <a href="https://huggingface.co/ivelin/zk0-smolvla-fl">ivelin/zk0-smolvla-fl</a>. It is described here only by what its own card records (the card’s figures come from the run’s <code class="language-plaintext highlighter-rouge">metrics.json</code>):</p>
+
+<ul>
+  <li>A fine-tuned SmolVLA checkpoint (base: <code class="language-plaintext highlighter-rouge">lerobot/smolvla_base</code>), trained with federated learning using the Flower framework and FedProx; the card states version 0.8.0.</li>
+  <li>Recorded run: 1 server round, with client metrics recorded for round 0; 2 clients recorded; 2 local epochs; batch size 16; initial learning rate 0.0001.</li>
+  <li>Composite eval loss 0.154 on the evaluation dataset Hupy440/Two_Cubes_and_Two_Buckets_v2 (256 examples).</li>
+  <li>Trained on community SO-100/SO-101 LeRobot datasets, used from their owners’ own repositories — the card lists them and their licenses.</li>
+  <li>Weights released under Apache License 2.0.</li>
+</ul>
+
+<p>An earlier version of the card carried larger figures (250 rounds, 4 clients, a final policy loss) that appear in no artifact in the repository; they were removed from the card, and they are not repeated here.</p>
+
+<h2 id="the-paper">The paper</h2>
+
+<p><a href="https://zk0.bot/docs/zk0-white-paper-Dec-2025.pdf">The zk0 white paper (PDF, December 2025)</a></p>
+
+<h2 id="honest-scope">Honest scope</h2>
+
+<p>The talk-era run was a local simulation federation — the meetup deck’s screenshot shows 10 simulated clients on one machine — and the preserved checkpoint’s own recorded run is smaller still: one recorded round, two clients. No live network of external operators is claimed for this era. The network of real desks is what the current zk0 is being built to become — see the <a href="/">front page</a> for where that stands, stated just as plainly.</p>
+
+      </div>
+    </main><footer class="site-footer">
+  <div class="navigation subtle">
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/docs/INSTALLATION.html">Installation</a></li>
+      <li><a href="/docs/RUNNING.html">Running</a></li>
+      <li><a href="/docs/ARCHITECTURE.html">Architecture</a></li>
+      <li><a href="/docs/NODE-OPERATORS.html">Node Operators</a></li>
+      <li><a href="/docs/DESIGN-PARTNERS.html">Design Partners</a></li>
+      <li><a href="/CONTRIBUTING.html">Contribute</a></li>
+      <li><a href="/agents/">For Agents</a></li>
+      <li><a href="https://github.com/zk0bot/zk0">GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 CocoonHive LLC dba zk0. Powered by Flower, LeRobot, and SmolVLA. <a href="https://discord.gg/dhMnEne7RP">Discord</a> | <a href="/LICENSE">License</a></p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.navigation {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.navigation li {
+  margin: 0;
+}
+
+.footer-bottom {
+  color: #666;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .navigation ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+</style></body>
+</html>

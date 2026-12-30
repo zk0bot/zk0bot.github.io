@@ -5,7 +5,17 @@
 <title>zk0.bot</title>
 <link rel="canonical" href="https://zk0.bot/">
 <meta http-equiv="refresh" content="0; url=https://zk0.bot/">
-<script>window.location.replace("https://zk0.bot" + window.location.pathname);</script>
+<script>
+function redirectTarget(location) {
+  var path = location.pathname;
+  if (path === "/zk0" || path.indexOf("/zk0/") === 0) {
+    path = path.slice(4) || "/";
+    return "https://zk0.bot" + path + location.search + location.hash;
+  }
+  return "https://zk0.bot" + path;
+}
+window.location.replace(redirectTarget(window.location));
+</script>
 </head>
 <body>
 <p>This preview has moved. Redirecting to <a href="https://zk0.bot/">zk0.bot</a>.</p>
